@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapping the Molecular Mind — Multi-Layer PPI Networks in Schizophrenia</title>
+  <meta name="description" content="An interactive exploration of the multi-layer protein-protein interaction network framework for schizophrenia research, based on Professor Kwangwook (Kei) Cho's systems biology approach at King's College London.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- D3.js v7 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Reading progress bar -->
+  <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Reading progress"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <div class="nav__container">
+      <a href="#hero" class="nav__logo" aria-label="Home">
+        <span class="nav__logo-dot"></span>
+        Network Medicine
+      </a>
+      <ul class="nav__links" role="list">
+        <li><a href="#framework" class="nav__link">Framework</a></li>
+        <li><a href="#layers" class="nav__link">Layers</a></li>
+        <li><a href="#themes" class="nav__link">Insights</a></li>
+        <li><a href="#proteins" class="nav__link">Proteins</a></li>
+        <li><a href="#literature" class="nav__link">Papers</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ HERO ═══════ -->
+  <section id="hero" class="section hero" aria-label="Hero">
+    <div class="hero__bg" id="hero-network" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <div class="hero__eyebrow animate-hero">King's College London &nbsp;·&nbsp; Systems Biology</div>
+      <h1 class="hero__title animate-hero">
+        Mapping the<br><em>Molecular Mind</em>
+      </h1>
+      <p class="hero__subtitle animate-hero">
+        How protein interaction networks are untangling the complexity of schizophrenia — and pointing toward new therapeutic targets
+      </p>
+      <div class="hero__cta animate-hero">
+        <a href="#intro" class="btn btn--primary">Explore the Framework ↓</a>
+        <a href="#literature" class="btn btn--ghost">View the Papers</a>
+      </div>
+    </div>
+
+    <div class="hero__legend animate-hero" aria-label="Network legend">
+      <div class="legend-item"><span class="dot dot--synaptic"></span>Synaptic</div>
+      <div class="legend-item"><span class="dot dot--immune"></span>Neuroinflammatory</div>
+      <div class="legend-item"><span class="dot dot--signaling"></span>Signaling</div>
+      <div class="legend-item"><span class="dot dot--cho"></span>Kei Cho Lab</div>
+    </div>
+
+    <div class="hero__scroll-hint" aria-hidden="true">
+      <div class="scroll-hint__line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ INTRODUCTION ═══ -->
+  <section id="intro" class="section intro" aria-labelledby="intro-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">The Challenge</span>
+        <h2 id="intro-heading">Schizophrenia affects 24 million people worldwide.<br>We still don't fully understand it.</h2>
+      </div>
+
+      <div class="stats-grid" role="list">
+        <div class="stat-card animate-on-scroll" role="listitem">
+          <div class="stat-card__number">1 in 100</div>
+          <div class="stat-card__label">lifetime risk worldwide</div>
+        </div>
+        <div class="stat-card animate-on-scroll" role="listitem">
+          <div class="stat-card__number">700+</div>
+          <div class="stat-card__label">implicated risk genes identified</div>
+        </div>
+        <div class="stat-card animate-on-scroll" role="listitem">
+          <div class="stat-card__number">80%</div>
+          <div class="stat-card__label">heritability estimated</div>
+        </div>
+        <div class="stat-card animate-on-scroll" role="listitem">
+          <div class="stat-card__number">30+ years</div>
+          <div class="stat-card__label">since first antipsychotics, yet no cure</div>
+        </div>
+      </div>
+
+      <div class="intro__narrative animate-on-scroll">
+        <p>GWAS studies have catalogued hundreds of risk variants. Brain imaging shows structural abnormalities in multiple regions. Postmortem analyses reveal synaptic and inflammatory changes. And yet these clues resist synthesis into a coherent molecular model.</p>
+        <p>The reason is straightforward: <strong>genes don't act in isolation</strong>. Their protein products form intricate, dynamic networks. A mutation in one protein ripples through its interaction partners, its partners' partners, and entire functional modules. To understand the disease, we need to understand the <em>network</em>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ INSIGHT ═══ -->
+  <section id="insight" class="section insight" aria-labelledby="insight-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">The Core Insight</span>
+        <h2 id="insight-heading">Proteins work in teams.<br>Disease breaks the team.</h2>
+      </div>
+
+      <div class="insight__grid">
+        <div class="insight__text animate-on-scroll">
+          <p>Think of the human proteome as an enormous company org-chart. The HR database lists 20,000 employees (proteins), but the org-chart — who works with whom — is what actually drives outcomes.</p>
+          <p><strong>Network medicine</strong> asks: where in this interaction map does disease break things? The answer is almost never a single protein failing in isolation. It's always a <em>module</em> — a dense cluster of interacting proteins that collectively dysfunction.</p>
+          <p>This is the insight behind protein-protein interaction (PPI) analysis: map the network, find the broken modules, identify the key connectors. Those connectors are both disease drivers and the most tractable therapeutic targets.</p>
+        </div>
+        <div class="insight__visual animate-on-scroll">
+          <div id="insight-network" class="mini-network" aria-label="Example protein interaction network showing hub and bottleneck proteins"></div>
+          <p class="visual-caption">Hover nodes to explore — <span class="caption-highlight">hub proteins</span> (large) and <span class="caption-highlight2">bottlenecks</span> (bridging modules)</p>
+        </div>
+      </div>
+
+      <div class="concept-cards" role="list">
+        <div class="concept-card animate-on-scroll" role="listitem">
+          <div class="concept-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="20" r="10" stroke="currentColor" stroke-width="2"/>
+              <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+              <circle cx="20" cy="6" r="3" fill="currentColor" opacity="0.5"/>
+              <circle cx="32" cy="14" r="3" fill="currentColor" opacity="0.5"/>
+              <circle cx="32" cy="26" r="3" fill="currentColor" opacity="0.5"/>
+              <circle cx="20" cy="34" r="3" fill="currentColor" opacity="0.5"/>
+              <circle cx="8" cy="26" r="3" fill="currentColor" opacity="0.5"/>
+              <circle cx="8" cy="14" r="3" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3>Hub Proteins</h3>
+          <p>Highly connected nodes with many interaction partners. Disrupting a hub sends ripples across the entire network — making hubs powerful disease drivers and high-value drug targets.</p>
+          <div class="concept-metric">Metric: <strong>Degree centrality</strong></div>
+        </div>
+
+        <div class="concept-card animate-on-scroll" role="listitem">
+          <div class="concept-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="8" cy="8" r="4" fill="currentColor" opacity="0.5"/>
+              <circle cx="8" cy="20" r="4" fill="currentColor" opacity="0.5"/>
+              <circle cx="8" cy="32" r="4" fill="currentColor" opacity="0.5"/>
+              <circle cx="20" cy="20" r="5" fill="currentColor"/>
+              <circle cx="32" cy="8" r="4" fill="currentColor" opacity="0.5"/>
+              <circle cx="32" cy="32" r="4" fill="currentColor" opacity="0.5"/>
+              <line x1="12" y1="8" x2="15" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="12" y1="20" x2="15" y2="20" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="12" y1="32" x2="15" y2="22" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="25" y1="18" x2="28" y2="10" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="25" y1="22" x2="28" y2="30" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Bottleneck Proteins</h3>
+          <p>Bridge proteins that sit on the paths between network modules. They control information flow. Blocking a bottleneck can disconnect entire subsystems — making them precision therapeutic leverage points.</p>
+          <div class="concept-metric">Metric: <strong>Betweenness centrality</strong></div>
+        </div>
+
+        <div class="concept-card animate-on-scroll" role="listitem">
+          <div class="concept-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="3" fill="currentColor" opacity="0.7"/>
+              <circle cx="18" cy="8" r="3" fill="currentColor" opacity="0.7"/>
+              <circle cx="14" cy="18" r="4" fill="currentColor"/>
+              <circle cx="6" cy="20" r="3" fill="currentColor" opacity="0.7"/>
+              <line x1="10" y1="10" x2="14" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="18" y1="8" x2="14" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="6" y1="20" x2="14" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="28" cy="28" r="3" fill="currentColor" opacity="0.7"/>
+              <circle cx="34" cy="24" r="3" fill="currentColor" opacity="0.7"/>
+              <circle cx="30" cy="18" r="4" fill="currentColor"/>
+              <circle cx="36" cy="14" r="3" fill="currentColor" opacity="0.7"/>
+              <line x1="28" y1="28" x2="30" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="34" y1="24" x2="30" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="36" y1="14" x2="30" y2="18" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="14" y1="18" x2="30" y2="18" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3>Disease Modules</h3>
+          <p>Dense subnetworks enriched for disease proteins. Disease genes cluster together in the interactome rather than being randomly distributed — this modularity is the network medicine hypothesis, validated across hundreds of diseases.</p>
+          <div class="concept-metric">Method: <strong>MCODE / MCL clustering</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FRAMEWORK OVERVIEW ═ -->
+  <section id="framework" class="section framework" aria-labelledby="framework-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">The Multi-Layer PPI Framework</span>
+        <h2 id="framework-heading">Three progressive layers.<br>One complete molecular picture.</h2>
+        <p class="section-desc">
+          Professor Kwangwook (Kei) Cho's framework at King's College London systematically builds from a curated gene list through disease network construction to a focused mechanistic subnetwork — iteratively narrowing from the whole proteome to the key therapeutic proteins.
+        </p>
+      </div>
+
+      <div class="pipeline animate-on-scroll" role="list" aria-label="Three-layer pipeline">
+        <div class="pipeline__step pipeline__step--0" role="listitem">
+          <div class="pipeline__badge">Layer 0</div>
+          <div class="pipeline__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="8" y="6" width="32" height="36" rx="3" stroke="currentColor" stroke-width="2"/><line x1="14" y1="14" x2="34" y2="14" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="20" x2="34" y2="20" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="26" x2="28" y2="26" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="32" x2="24" y2="32" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Gene Curation</h3>
+          <p>Mining literature and databases for all proteins associated with the disease of interest</p>
+          <div class="pipeline__output">~700 seed proteins</div>
+        </div>
+
+        <div class="pipeline__arrow" aria-hidden="true">
+          <svg viewBox="0 0 40 20" fill="none"><line x1="0" y1="10" x2="32" y2="10" stroke="currentColor" stroke-width="2"/><polyline points="24,4 32,10 24,16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+
+        <div class="pipeline__step pipeline__step--1" role="listitem">
+          <div class="pipeline__badge">Layer 1</div>
+          <div class="pipeline__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="6" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="14" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/><circle cx="38" cy="34" r="4" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="16" x2="20" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="16" x2="28" y2="21" stroke="currentColor" stroke-width="1.5"/><line x1="14" y1="32" x2="20" y2="27" stroke="currentColor" stroke-width="1.5"/><line x1="34" y1="32" x2="28" y2="27" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Network Construction</h3>
+          <p>Building disease PPI via STRING, identifying hub and bottleneck proteins, comparing across diseases</p>
+          <div class="pipeline__output">Hubs + cross-disease overlaps</div>
+        </div>
+
+        <div class="pipeline__arrow" aria-hidden="true">
+          <svg viewBox="0 0 40 20" fill="none"><line x1="0" y1="10" x2="32" y2="10" stroke="currentColor" stroke-width="2"/><polyline points="24,4 32,10 24,16" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+
+        <div class="pipeline__step pipeline__step--2" role="listitem">
+          <div class="pipeline__badge">Layer 2</div>
+          <div class="pipeline__icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="10" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="currentColor"/><circle cx="24" cy="11" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="35" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="35" cy="30" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="37" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="30" r="3" stroke="currentColor" stroke-width="1.5"/><circle cx="13" cy="18" r="3" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3>Focused Analysis</h3>
+          <p>Common proteins fed back into STRING, MCODE clustering, GO/KEGG enrichment reveals functional modules</p>
+          <div class="pipeline__output">Therapeutic target clusters</div>
+        </div>
+      </div>
+
+      <div class="framework__key-claim animate-on-scroll">
+        <blockquote>
+          "The iterative refinement from broad disease networks through cross-disease comparison to focused mechanistic subnetworks captures genuine biological signal — and no equivalent pipeline has been published for schizophrenia."
+        </blockquote>
+        <cite>— Synthesis of Barabási et al. (2011), Salavati et al. (2017), and the multi-layer framework literature</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ LAYER EXPLORER ═ -->
+  <section id="layers" class="section layers" aria-labelledby="layers-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">Deep Dive</span>
+        <h2 id="layers-heading">Explore each layer</h2>
+        <p class="section-desc">Walk through the framework step by step — from first principles to final clusters.</p>
+      </div>
+
+      <!-- Tab buttons -->
+      <div class="layer-tabs" role="tablist" aria-label="Framework layers">
+        <button class="layer-tab layer-tab--active" data-layer="0" role="tab" aria-selected="true" aria-controls="layer-panel-0" id="layer-tab-0">
+          <span class="layer-tab__num">0</span>
+          <div>
+            <div class="layer-tab__name">Gene Curation</div>
+            <div class="layer-tab__desc">The starting set</div>
+          </div>
+        </button>
+        <button class="layer-tab" data-layer="1" role="tab" aria-selected="false" aria-controls="layer-panel-1" id="layer-tab-1">
+          <span class="layer-tab__num">1</span>
+          <div>
+            <div class="layer-tab__name">Network Construction</div>
+            <div class="layer-tab__desc">STRING → Cytoscape → Hubs</div>
+          </div>
+        </button>
+        <button class="layer-tab" data-layer="2" role="tab" aria-selected="false" aria-controls="layer-panel-2" id="layer-tab-2">
+          <span class="layer-tab__num">2</span>
+          <div>
+            <div class="layer-tab__name">Focused Analysis</div>
+            <div class="layer-tab__desc">Clusters → Targets</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Layer 0 Panel -->
+      <div class="layer-panel" id="layer-panel-0" role="tabpanel" aria-labelledby="layer-tab-0">
+        <div class="layer-panel__grid">
+          <div class="layer-panel__text">
+            <h3>Starting from the literature</h3>
+            <p>Before any computation, researchers conduct a systematic review. For schizophrenia, this synthesises 87+ publications, GWAS catalog data (339 SZ-associated genes), postmortem transcriptomics, and curated databases — yielding an initial seed set of <strong>~701 candidate proteins</strong>.</p>
+
+            <p>These proteins are mapped to their canonical STRING identifiers. This step requires careful curation: different studies use different gene names, isoforms, and organism annotations. Standardising identifiers is critical to downstream accuracy.</p>
+
+            <div class="method-flow">
+              <div class="method-step">
+                <span class="method-step__num">1</span>
+                <div>
+                  <strong>Literature mining</strong>
+                  <span>PubMed, GEO, GWAS Catalog</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">2</span>
+                <div>
+                  <strong>Database querying</strong>
+                  <span>DisGeNET, OMIM, Pharos</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">3</span>
+                <div>
+                  <strong>Identifier mapping</strong>
+                  <span>UniProt / STRING canonical IDs</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">4</span>
+                <div>
+                  <strong>Seed set assembled</strong>
+                  <span>~701 curated SZ proteins</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="key-output">
+              <span class="key-output__label">Layer 0 Output</span>
+              <span class="key-output__value">Curated protein seed set ready for network construction</span>
+            </div>
+          </div>
+
+          <div class="layer-panel__visual">
+            <div class="gene-list-card">
+              <div class="gene-list-card__header">
+                <span>SZ Candidate Proteins — Curated Seed Set</span>
+                <span class="gene-list-card__count">n = 701</span>
+              </div>
+              <div class="gene-list-card__body" id="gene-list-visual">
+                <!-- Populated by JS -->
+              </div>
+              <div class="gene-list-card__footer">Showing 15 representative proteins · 686 more in full set</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 1 Panel -->
+      <div class="layer-panel layer-panel--hidden" id="layer-panel-1" role="tabpanel" aria-labelledby="layer-tab-1">
+        <div class="layer-panel__grid">
+          <div class="layer-panel__text">
+            <h3>From gene list to network</h3>
+            <p>The seed proteins are queried in <strong>STRING</strong> — a database of 67 million protein interactions across 14,000+ organisms. Each interaction is scored 0–1 based on co-expression, genomic context, literature, and experimental evidence. Interactions above a threshold (typically 0.4–0.7) form the disease network.</p>
+
+            <p>The network is imported into <strong>Cytoscape</strong>, where six centrality measures identify key proteins:</p>
+
+            <div class="centrality-table">
+              <div class="centrality-row">
+                <span class="centrality-name">Degree</span>
+                <span class="centrality-desc">Number of direct interactions — identifies hubs</span>
+              </div>
+              <div class="centrality-row">
+                <span class="centrality-name">Betweenness</span>
+                <span class="centrality-desc">Fraction of shortest paths passing through — identifies bottlenecks</span>
+              </div>
+              <div class="centrality-row">
+                <span class="centrality-name">Closeness</span>
+                <span class="centrality-desc">Average shortest path to all other nodes</span>
+              </div>
+              <div class="centrality-row">
+                <span class="centrality-name">Eigenvector</span>
+                <span class="centrality-desc">Influence weighted by neighbours' influence</span>
+              </div>
+            </div>
+
+            <p>The same analysis is run for a <em>comparison disease</em> (e.g., Alzheimer's disease). Proteins shared between both networks — especially <strong>hub-bottlenecks</strong> in both — represent the cross-disease core.</p>
+
+            <div class="key-output">
+              <span class="key-output__label">Layer 1 Output</span>
+              <span class="key-output__value">Hub proteins, bottlenecks, and cross-disease overlapping proteins</span>
+            </div>
+          </div>
+
+          <div class="layer-panel__visual">
+            <div id="layer1-network" class="network-container" aria-label="Layer 1 disease network visualization">
+              <div class="network-loading">Loading network…</div>
+            </div>
+            <p class="visual-caption">Drag nodes to rearrange · Hover for protein details · Node size = degree centrality</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layer 2 Panel -->
+      <div class="layer-panel layer-panel--hidden" id="layer-panel-2" role="tabpanel" aria-labelledby="layer-tab-2">
+        <div class="layer-panel__grid">
+          <div class="layer-panel__text">
+            <h3>Zooming in on what matters</h3>
+            <p>The shared proteins extracted from Layer 1 — particularly the hub-bottlenecks appearing in both disease networks — are fed back into STRING to build a new, focused subnetwork. This smaller network captures the core shared pathobiology with much higher signal-to-noise than the full disease network.</p>
+
+            <p><strong>MCODE clustering</strong> (Molecular COmplex DEtection) identifies densely connected modules within this focused network. Each module is independently enriched for GO terms and KEGG pathways, revealing the biological process underlying each cluster.</p>
+
+            <div class="method-flow">
+              <div class="method-step">
+                <span class="method-step__num">1</span>
+                <div>
+                  <strong>Extract shared proteins</strong>
+                  <span>Hub-bottlenecks from both disease networks</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">2</span>
+                <div>
+                  <strong>Re-query STRING</strong>
+                  <span>Build focused subnetwork (confidence > 0.7)</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">3</span>
+                <div>
+                  <strong>MCODE / MCL clustering</strong>
+                  <span>Extract densely connected functional modules</span>
+                </div>
+              </div>
+              <div class="method-step">
+                <span class="method-step__num">4</span>
+                <div>
+                  <strong>GO + KEGG enrichment</strong>
+                  <span>Annotate each module with biological function</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="key-output">
+              <span class="key-output__label">Layer 2 Output</span>
+              <span class="key-output__value">Annotated functional modules → prioritised therapeutic targets</span>
+            </div>
+          </div>
+
+          <div class="layer-panel__visual">
+            <div id="layer2-network" class="network-container" aria-label="Layer 2 focused network visualization">
+              <div class="network-loading">Loading network…</div>
+            </div>
+            <p class="visual-caption">Coloured by functional cluster · Hover nodes for annotations</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CROSS-DISEASE ═══════ -->
+  <section id="cross-disease" class="section cross-disease" aria-labelledby="cross-disease-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">The Cross-Disease Insight</span>
+        <h2 id="cross-disease-heading">What schizophrenia shares<br>with Alzheimer's disease</h2>
+        <p class="section-desc">
+          Comparing PPI networks across diseases reveals shared molecular machinery. Proteins that are hub-bottlenecks in <em>both</em> networks represent the deepest mechanistic overlap — and the most promising multi-disease therapeutic targets.
+        </p>
+      </div>
+
+      <div class="venn-section animate-on-scroll">
+        <div id="venn-diagram" class="venn-container" aria-label="Venn diagram showing protein overlap between schizophrenia and Alzheimer's disease"></div>
+      </div>
+
+      <div class="shared-hub-section animate-on-scroll">
+        <h3>The 7 Hub-Bottleneck Proteins in the Overlap</h3>
+        <p>These proteins are simultaneously <strong>hubs</strong> (high degree) and <strong>bottlenecks</strong> (high betweenness) in both the SZ and AD networks. They sit at the intersection of two major neurodegenerative disease interactomes — identified by Salavati et al. (2017) as the closest methodological precedent to this framework.</p>
+        <div class="hub-proteins-row" id="hub-proteins-row">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="network-separation animate-on-scroll">
+        <div class="separation-card">
+          <div class="separation-card__metric">S<sub>AB</sub></div>
+          <div class="separation-card__content">
+            <h4>Network Separation Metric</h4>
+            <p>Menche et al. (2015) formalised a metric S<sub>AB</sub> to quantify the overlap between disease modules within the human interactome. Diseases with S<sub>AB</sub> &lt; 0 have overlapping disease modules — implying shared molecular mechanisms, symptom similarity, and potential comorbidity.</p>
+            <p>Schizophrenia and Alzheimer's disease show significant network overlap, consistent with epidemiological evidence of shared genetic risk and cognitive decline trajectories.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ THEMES ══════════ -->
+  <section id="themes" class="section themes" aria-labelledby="themes-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">Convergent Biological Findings</span>
+        <h2 id="themes-heading">Three themes that always emerge</h2>
+        <p class="section-desc">
+          Regardless of which datasets, methods, or disease comparisons are used, independent PPI network analyses of schizophrenia consistently recover the same three biological pillars — validating the network approach.
+        </p>
+      </div>
+
+      <div class="themes-grid" role="list">
+        <!-- Theme 1: Synaptic -->
+        <article class="theme-card theme-card--synaptic animate-on-scroll" role="listitem">
+          <div class="theme-card__header">
+            <div class="theme-card__num">01</div>
+            <div class="theme-card__emoji" aria-hidden="true">🧠</div>
+          </div>
+          <h3>Synaptic Signalling</h3>
+          <p>
+            NMDA receptor hypofunction — insufficient glutamatergic transmission at N-methyl-D-aspartate receptors — is one of the most supported mechanistic hypotheses in schizophrenia. Network analysis consistently recovers the NMDA receptor interactome as the leading hub network in SZ PPI studies.
+          </p>
+          <p>
+            The calcium channel <strong>CACNA1C</strong>, NMDA subunits <strong>GRIN2A/GRIN2B</strong>, synaptic adhesion molecule <strong>NRXN1</strong>, and postsynaptic scaffold <strong>DLG4 (PSD-95)</strong> form a densely interconnected module that is disrupted across multiple independent SZ datasets.
+          </p>
+          <div class="theme-card__proteins" aria-label="Key proteins">
+            <span class="protein-chip protein-chip--synaptic">CACNA1C</span>
+            <span class="protein-chip protein-chip--synaptic">GRIN2A</span>
+            <span class="protein-chip protein-chip--synaptic">GRIN2B</span>
+            <span class="protein-chip protein-chip--synaptic">NRXN1</span>
+            <span class="protein-chip protein-chip--synaptic">DLG4</span>
+            <span class="protein-chip protein-chip--synaptic">SHANK3</span>
+          </div>
+          <div class="theme-card__evidence">
+            <div class="evidence-item">Chang et al. 2018 — NMDAR interactome as leading SZ hub network</div>
+            <div class="evidence-item">Rahmani et al. 2025 — GRIN2A, CACNA1C top centrality by 6 metrics</div>
+            <div class="evidence-item">Ganapathiraju et al. 2016 — 504 novel PPIs, synaptic LTD enriched</div>
+          </div>
+        </article>
+
+        <!-- Theme 2: Neuroinflammation -->
+        <article class="theme-card theme-card--immune animate-on-scroll" role="listitem">
+          <div class="theme-card__header">
+            <div class="theme-card__num">02</div>
+            <div class="theme-card__emoji" aria-hidden="true">🔥</div>
+          </div>
+          <h3>Neuroinflammation</h3>
+          <p>
+            NF-κB pathway activation, Toll-like receptor signalling, and cytokine-mediated inflammation appear in virtually every transcriptomics-based SZ network study. This reflects growing evidence that immune dysregulation is a core pathological feature of schizophrenia, not merely a comorbidity.
+          </p>
+          <p>
+            Kei Cho's own experimental work connects directly here: his team demonstrated that Aβ aggregates activate <strong>TLR4</strong>, triggering a neuroinflammatory cascade that impairs synaptic plasticity — providing a direct link between the neuroinflammatory and synaptic modules.
+          </p>
+          <div class="theme-card__proteins" aria-label="Key proteins">
+            <span class="protein-chip protein-chip--immune">NFKBIA</span>
+            <span class="protein-chip protein-chip--immune">TLR4</span>
+            <span class="protein-chip protein-chip--immune">IL6</span>
+            <span class="protein-chip protein-chip--immune">TNF</span>
+            <span class="protein-chip protein-chip--immune">STAT1</span>
+            <span class="protein-chip protein-chip--immune">CXCL2</span>
+          </div>
+          <div class="theme-card__evidence">
+            <div class="evidence-item">Sun et al. 2022 — NFKBIA top hub gene, CytoHubba + MCODE convergence</div>
+            <div class="evidence-item">Hughes et al. 2020 — Aβ → TLR4 → neuroinflammation → LTP deficit</div>
+            <div class="evidence-item">Chen et al. 2025 — Cytokine, TLR, IL-17 pathways in early-onset SZ</div>
+          </div>
+        </article>
+
+        <!-- Theme 3: Metabolic -->
+        <article class="theme-card theme-card--metabolic animate-on-scroll" role="listitem">
+          <div class="theme-card__header">
+            <div class="theme-card__num">03</div>
+            <div class="theme-card__emoji" aria-hidden="true">⚡</div>
+          </div>
+          <h3>Energy & Metabolism</h3>
+          <p>
+            Mitochondrial dysfunction, disrupted oxidative phosphorylation, and altered energy metabolism pathways surface in metabolomics-integrated SZ analyses. In cross-disease PPI comparisons (SZ vs. Alzheimer's), metabolic hub-bottleneck proteins <strong>PPARG</strong> and <strong>VEGFA</strong> appear consistently, suggesting convergent metabolic dysregulation.
+          </p>
+          <p>
+            The kinase <strong>AKT1</strong> — validated experimentally by the Kei Cho lab as a caspase-3 cleavage target in Aβ-induced LTP impairment — sits at the junction of all three themes, connecting synaptic, immune, and metabolic pathways in a single hub-bottleneck node.
+          </p>
+          <div class="theme-card__proteins" aria-label="Key proteins">
+            <span class="protein-chip protein-chip--metabolic">PPARG</span>
+            <span class="protein-chip protein-chip--metabolic">VEGFA</span>
+            <span class="protein-chip protein-chip--metabolic">AKT1</span>
+            <span class="protein-chip protein-chip--metabolic">GSK3B</span>
+            <span class="protein-chip protein-chip--metabolic">MAPK3</span>
+          </div>
+          <div class="theme-card__evidence">
+            <div class="evidence-item">Nascimento et al. 2021 — Metabolomics PPI, 3 major biological systems</div>
+            <div class="evidence-item">Salavati et al. 2017 — VEGFA, PPARG, AKT1 as cross-disease bottlenecks</div>
+            <div class="evidence-item">Jo et al. 2011 — Aβ → CASP3 → AKT1 cleavage → GSK3B activation</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PROTEIN EXPLORER ═══ -->
+  <section id="proteins" class="section protein-explorer" aria-labelledby="proteins-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">Key Molecular Players</span>
+        <h2 id="proteins-heading">The proteins that matter most</h2>
+        <p class="section-desc">Click any card to explore the protein's role in the schizophrenia network, its experimental validation, and its therapeutic relevance.</p>
+      </div>
+
+      <div class="protein-filter animate-on-scroll" role="group" aria-label="Filter proteins by category">
+        <button class="filter-btn filter-btn--active" data-filter="all">All Proteins</button>
+        <button class="filter-btn" data-filter="synaptic">🔵 Synaptic</button>
+        <button class="filter-btn" data-filter="immune">🔴 Immune</button>
+        <button class="filter-btn" data-filter="signaling">🟣 Signaling</button>
+        <button class="filter-btn" data-filter="cho">🟡 Kei Cho Lab</button>
+      </div>
+
+      <div class="protein-grid" id="protein-grid" aria-label="Protein cards">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ LITERATURE ══════ -->
+  <section id="literature" class="section literature" aria-labelledby="literature-heading">
+    <div class="container">
+      <div class="section-header animate-on-scroll">
+        <span class="section-label">The Evidence Base</span>
+        <h2 id="literature-heading">Key papers in this field</h2>
+        <p class="section-desc">The framework synthesises decades of network medicine, bioinformatics, and schizophrenia biology. These are the cornerstone publications.</p>
+      </div>
+
+      <div class="lit-grid">
+        <div class="lit-category animate-on-scroll">
+          <h3 class="lit-category__title">
+            <span class="lit-category__dot lit-category__dot--theory"></span>
+            Theoretical Foundations
+          </h3>
+          <div class="paper-list" id="papers-theory"></div>
+        </div>
+
+        <div class="lit-category animate-on-scroll">
+          <h3 class="lit-category__title">
+            <span class="lit-category__dot lit-category__dot--sz"></span>
+            SZ Network Studies
+          </h3>
+          <div class="paper-list" id="papers-sz"></div>
+        </div>
+
+        <div class="lit-category animate-on-scroll">
+          <h3 class="lit-category__title">
+            <span class="lit-category__dot lit-category__dot--cho"></span>
+            Kei Cho Lab
+          </h3>
+          <div class="paper-list" id="papers-cho"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ══════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__about">
+          <div class="footer__logo">
+            <span class="nav__logo-dot"></span>
+            Network Medicine &amp; Schizophrenia
+          </div>
+          <p>An interactive exploration of the multi-layer PPI network framework developed in the context of Professor Kwangwook (Kei) Cho's research at King's College London.</p>
+        </div>
+        <div class="footer__nav" aria-label="Footer navigation">
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#framework">Framework Overview</a></li>
+            <li><a href="#layers">Layer Explorer</a></li>
+            <li><a href="#themes">Biological Insights</a></li>
+            <li><a href="#proteins">Protein Explorer</a></li>
+            <li><a href="#literature">Papers</a></li>
+          </ul>
+        </div>
+        <div class="footer__tools">
+          <h4>Key Tools &amp; Databases</h4>
+          <ul>
+            <li>STRING — protein interactions</li>
+            <li>Cytoscape — network analysis</li>
+            <li>CytoHubba — hub identification</li>
+            <li>MCODE — cluster detection</li>
+            <li>DisGeNET — disease genes</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>Based on research by <strong>Professor Kwangwook (Kei) Cho</strong>, Synapse &amp; Therapeutic Discovery Laboratory, Department of Basic and Clinical Neuroscience, King's College London.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Protein Modal -->
+  <div class="protein-modal" id="protein-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="protein-modal__backdrop" id="modal-backdrop"></div>
+    <div class="protein-modal__content">
+      <button class="protein-modal__close" id="modal-close" aria-label="Close protein details">×</button>
+      <div class="protein-modal__body" id="modal-body">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
